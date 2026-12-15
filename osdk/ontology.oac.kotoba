@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-3323
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.procurementsourcingpractice.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-3323")
+  (:iri-base "https://itonami.cloud/ns/procurement-sourcing-practice#")
+
+  (class :procurement-sourcing-practice/PurchaseOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:procurement-sourcing-practice/DomainGovernedArtifact])
+    (:primary-key :procurement-sourcing-practice/entityId)
+    (:required [:procurement-sourcing-practice/entityId :procurement-sourcing-practice/orderNumber :procurement-sourcing-practice/totalAmount :procurement-sourcing-practice/currencyCode :procurement-sourcing-practice/status :procurement-sourcing-practice/isAuthorized])
+    (:invariant "A proposed order amount must not exceed the registered budget-ceiling; an order beyond the ceiling is unauthorized procurement, not a valid")
+    (:meaning "Hard invariant enforcement"))
+
+  (class :procurement-sourcing-practice/SupplierRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:procurement-sourcing-practice/DomainGovernedArtifact])
+    (:primary-key :procurement-sourcing-practice/entityId)
+    (:required [:procurement-sourcing-practice/entityId :procurement-sourcing-practice/supplierName :procurement-sourcing-practice/verificationStatus :procurement-sourcing-practice/riskTier :procurement-sourcing-practice/lastVerifiedAt :procurement-sourcing-practice/isActive])
+    (:invariant "No purchase order may be committed to a supplier whose verification status is not 'verified' or whose verification has expired.")
+    (:meaning "Pre-condition gate"))
+
+  (class :procurement-sourcing-practice/IntakeRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:procurement-sourcing-practice/DomainGovernedArtifact])
+    (:primary-key :procurement-sourcing-practice/entityId)
+    (:required [:procurement-sourcing-practice/entityId :procurement-sourcing-practice/shipmentTrackingId :procurement-sourcing-practice/itemDescription :procurement-sourcing-practice/quantityReceived :procurement-sourcing-practice/receivedAt :procurement-sourcing-practice/isTagged])
+    (:invariant "The ProcurementActor state graph must follow :intake -> :advise -> :govern -> :decide -> :commit, with :request-approval for escalate? and :")
+    (:meaning "Langgraph state transition guard"))
+
+  (class :procurement-sourcing-practice/BudgetCeiling
+    (:extends [:kotoba/Resource])
+    (:implements [:procurement-sourcing-practice/DomainGovernedArtifact])
+    (:primary-key :procurement-sourcing-practice/entityId)
+    (:required [:procurement-sourcing-practice/entityId :procurement-sourcing-practice/ceilingAmount :procurement-sourcing-practice/currencyCode :procurement-sourcing-practice/effectiveFrom :procurement-sourcing-practice/effectiveTo :procurement-sourcing-practice/isEnforced])
+    (:invariant "GovernorDecision records are append-only; once written, they cannot be modified or deleted, ensuring a tamper-evident audit trail.")
+    (:meaning "Append-only record constraint"))
+
+  (class :procurement-sourcing-practice/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:procurement-sourcing-practice/DomainGovernedArtifact])
+    (:primary-key :procurement-sourcing-practice/entityId)
+    (:required [:procurement-sourcing-practice/entityId :procurement-sourcing-practice/decisionCode :procurement-sourcing-practice/rationale :procurement-sourcing-practice/decidedAt :procurement-sourcing-practice/requiresApproval :procurement-sourcing-practice/isHardStop])
+    (:invariant "Every IntakeRecord must have isTagged set to true within 24 hours of receivedAt, or be flagged for manual review.")
+    (:meaning "Data quality invariant"))
+
+  (class :procurement-sourcing-practice/SourcingAdvisor
+    (:extends [:kotoba/Resource])
+    (:implements [:procurement-sourcing-practice/DomainGovernedArtifact])
+    (:primary-key :procurement-sourcing-practice/entityId)
+    (:required [:procurement-sourcing-practice/entityId :procurement-sourcing-practice/recommendedSupplierId :procurement-sourcing-practice/proposedAmount :procurement-sourcing-practice/confidenceScore :procurement-sourcing-practice/advisedAt :procurement-sourcing-practice/isEscalated])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An advisory record produced by the ProcurementAdvisor stage, recommending suppliers and order parameters before governor review."))
+
+  (relation :procurement-sourcing-practice/orderToSupplier
+    (:from :procurement-sourcing-practice/PurchaseOrder)
+    (:to :procurement-sourcing-practice/SupplierRecord)
+    (:foreign-key :procurement-sourcing-practice/entityId))
+
+  (relation :procurement-sourcing-practice/intakeToOrder
+    (:from :procurement-sourcing-practice/IntakeRecord)
+    (:to :procurement-sourcing-practice/PurchaseOrder)
+    (:foreign-key :procurement-sourcing-practice/entityId))
+
+  (relation :procurement-sourcing-practice/advisorToGovernorDecision
+    (:from :procurement-sourcing-practice/SourcingAdvisor)
+    (:to :procurement-sourcing-practice/GovernorDecision)
+    (:foreign-key :procurement-sourcing-practice/entityId))
+
+  (relation :procurement-sourcing-practice/budgetCeilingToOrder
+    (:from :procurement-sourcing-practice/BudgetCeiling)
+    (:to :procurement-sourcing-practice/PurchaseOrder)
+    (:foreign-key :procurement-sourcing-practice/entityId))
+
+  (relation :procurement-sourcing-practice/supplierToAdvisor
+    (:from :procurement-sourcing-practice/SupplierRecord)
+    (:to :procurement-sourcing-practice/SourcingAdvisor)
+    (:foreign-key :procurement-sourcing-practice/entityId))
+
+  (action :procurement-sourcing-practice/create-purchase-order
+    (:target :procurement-sourcing-practice/PurchaseOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new purchase order record from an approved sourcing advisor recommendation, enforcing budget-ceiling arithmetic before commit."))
+
+  (action :procurement-sourcing-practice/verify-supplier
+    (:target :procurement-sourcing-practice/SupplierRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates or completes the supplier-verification workflow, updating verification status and risk tier."))
+
+  (action :procurement-sourcing-practice/record-dock-intake
+    (:target :procurement-sourcing-practice/IntakeRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a new incoming shipment at the receiving dock and triggers inventory tagging."))
+
+  (action :procurement-sourcing-practice/escalate-governor-decision
+    (:target :procurement-sourcing-practice/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags a governor decision for human-in-the-loop approval when the order is near the budget ceiling or requires special authorization."))
+
+  (action :procurement-sourcing-practice/update-budget-ceiling
+    (:target :procurement-sourcing-practice/BudgetCeiling)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Modifies the registered spending limit for a budget period, with audit trail."))
+
+)
