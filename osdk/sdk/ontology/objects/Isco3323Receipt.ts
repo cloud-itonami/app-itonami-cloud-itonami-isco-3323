@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SupplierRecord } from './SupplierRecord.js';
-import type { IntakeRecord } from './IntakeRecord.js';
-import type { BudgetCeiling } from './BudgetCeiling.js';
+import type { Isco3323SchemeEntry } from './Isco3323SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,28 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PurchaseOrder {
+export namespace Isco3323Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'currencyCode'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAuthorized'
-    | 'orderNumber'
-    | 'status'
-    | 'totalAmount'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly budgetCeiling: $SingleLinkAccessor<BudgetCeiling>;
-    readonly intakeRecord: $SingleLinkAccessor<IntakeRecord>;
-    readonly supplierRecord: SupplierRecord.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco3323SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -48,21 +52,9 @@ export namespace PurchaseOrder {
     /**
      *   property status: active
      *
-     *   display name: 'CurrencyCode'
-     */
-    readonly currencyCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -78,27 +70,39 @@ export namespace PurchaseOrder {
     /**
      *   property status: active
      *
-     *   display name: 'IsAuthorized'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isAuthorized: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrderNumber'
+     *   display name: 'ReceiptId'
      */
-    readonly orderNumber: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalAmount'
+     *   display name: 'RootCid'
      */
-    readonly totalAmount: $PropType['double'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,38 +115,44 @@ export namespace PurchaseOrder {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PurchaseOrder, PurchaseOrder.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3323Receipt, Isco3323Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PurchaseOrder.Props = keyof PurchaseOrder.Props,
-  > = $Osdk.Instance<PurchaseOrder, OPTIONS, K>;
+    K extends keyof Isco3323Receipt.Props = keyof Isco3323Receipt.Props,
+  > = $Osdk.Instance<Isco3323Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PurchaseOrder.Props = keyof PurchaseOrder.Props,
+    K extends keyof Isco3323Receipt.Props = keyof Isco3323Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PurchaseOrder extends $ObjectTypeDefinition {
+export interface Isco3323Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PurchaseOrder';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco3323Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PurchaseOrder.ObjectSet;
-    props: PurchaseOrder.Props;
-    linksType: PurchaseOrder.Links;
-    strictProps: PurchaseOrder.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PurchaseOrder';
-    description: 'A purchase order record created by the ProcurementActor after governor approval, representing a committed procurement commitment to a supplier.';
-    displayName: 'Purchase Order';
+    objectSet: Isco3323Receipt.ObjectSet;
+    props: Isco3323Receipt.Props;
+    linksType: Isco3323Receipt.Links;
+    strictProps: Isco3323Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco3323Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-3323.';
+    displayName: 'ISCO-3323 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,20 +160,24 @@ export interface PurchaseOrder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      budgetCeiling: $ObjectMetadata.Link<BudgetCeiling, false>;
-      intakeRecord: $ObjectMetadata.Link<IntakeRecord, false>;
-      supplierRecord: $ObjectMetadata.Link<SupplierRecord, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco3323SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,21 +187,9 @@ export interface PurchaseOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CurrencyCode'
-       */
-      currencyCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,27 +205,39 @@ export interface PurchaseOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAuthorized'
+       *   display name: 'OntologyVerificationState'
        */
-      isAuthorized: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderNumber'
+       *   display name: 'ReceiptId'
        */
-      orderNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'RepositoryAnchorId'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalAmount'
+       *   display name: 'RootCid'
        */
-      totalAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,22 +250,28 @@ export interface PurchaseOrder extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PurchaseOrder';
+    rid: 'ri.Isco3323Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PurchaseOrder = {
+export const Isco3323Receipt = {
   type: 'object',
-  apiName: 'PurchaseOrder',
+  apiName: 'Isco3323Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PurchaseOrder',
+    rid: 'ri.Isco3323Receipt',
   },
-} satisfies PurchaseOrder & { internalDoNotUseMetadata: { rid: string } } as PurchaseOrder;
+} satisfies Isco3323Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco3323Receipt;

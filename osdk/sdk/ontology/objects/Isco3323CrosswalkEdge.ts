@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GovernorDecision } from './GovernorDecision.js';
-import type { SupplierRecord } from './SupplierRecord.js';
+import type { Isco3323ConceptNode } from './Isco3323ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SourcingAdvisor {
+export namespace Isco3323CrosswalkEdge {
   export type PropertyKeys =
-    | 'advisedAt'
-    | 'confidenceScore'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEscalated'
-    | 'proposedAmount'
-    | 'recommendedSupplierId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governorDecisions: GovernorDecision.ObjectSet;
-    readonly supplierRecord: $SingleLinkAccessor<SupplierRecord>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco3323ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdvisedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly advisedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConfidenceScore'
+     *   display name: 'ConceptNodeId'
      */
-    readonly confidenceScore: $PropType['double'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,15 +58,15 @@ export namespace SourcingAdvisor {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +82,33 @@ export namespace SourcingAdvisor {
     /**
      *   property status: active
      *
-     *   display name: 'IsEscalated'
+     *   display name: 'MappingRelation'
      */
-    readonly isEscalated: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposedAmount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly proposedAmount: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecommendedSupplierId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recommendedSupplierId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace SourcingAdvisor {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SourcingAdvisor, SourcingAdvisor.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3323CrosswalkEdge, Isco3323CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SourcingAdvisor.Props = keyof SourcingAdvisor.Props,
-  > = $Osdk.Instance<SourcingAdvisor, OPTIONS, K>;
+    K extends keyof Isco3323CrosswalkEdge.Props = keyof Isco3323CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco3323CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SourcingAdvisor.Props = keyof SourcingAdvisor.Props,
+    K extends keyof Isco3323CrosswalkEdge.Props = keyof Isco3323CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SourcingAdvisor extends $ObjectTypeDefinition {
+export interface Isco3323CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SourcingAdvisor';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco3323CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SourcingAdvisor.ObjectSet;
-    props: SourcingAdvisor.Props;
-    linksType: SourcingAdvisor.Links;
-    strictProps: SourcingAdvisor.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SourcingAdvisor';
-    description: 'An advisory record produced by the ProcurementAdvisor stage, recommending suppliers and order parameters before governor review.';
-    displayName: 'Sourcing Advisor';
+    objectSet: Isco3323CrosswalkEdge.ObjectSet;
+    props: Isco3323CrosswalkEdge.Props;
+    linksType: Isco3323CrosswalkEdge.Links;
+    strictProps: Isco3323CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco3323CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-3323 concepts to external registries.';
+    displayName: 'ISCO-3323 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +160,30 @@ export interface SourcingAdvisor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governorDecisions: $ObjectMetadata.Link<GovernorDecision, true>;
-      supplierRecord: $ObjectMetadata.Link<SupplierRecord, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco3323ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AdvisedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      advisedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConfidenceScore'
+       *   display name: 'ConceptNodeId'
        */
-      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,15 +193,15 @@ export interface SourcingAdvisor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +217,33 @@ export interface SourcingAdvisor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEscalated'
+       *   display name: 'MappingRelation'
        */
-      isEscalated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposedAmount'
+       *   display name: 'OntologyVerificationState'
        */
-      proposedAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecommendedSupplierId'
+       *   display name: 'RepositoryAnchorId'
        */
-      recommendedSupplierId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface SourcingAdvisor extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.SourcingAdvisor';
+    rid: 'ri.Isco3323CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SourcingAdvisor = {
+export const Isco3323CrosswalkEdge = {
   type: 'object',
-  apiName: 'SourcingAdvisor',
+  apiName: 'Isco3323CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SourcingAdvisor',
+    rid: 'ri.Isco3323CrosswalkEdge',
   },
-} satisfies SourcingAdvisor & { internalDoNotUseMetadata: { rid: string } } as SourcingAdvisor;
+} satisfies Isco3323CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco3323CrosswalkEdge;
